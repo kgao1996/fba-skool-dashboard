@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FBA Skool — Team Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    body {
+      background: #060a14;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── NORTHERN LIGHTS ─────────────────────────────── */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .orb-1 {
+      width: 720px; height: 520px;
+      background: radial-gradient(circle, rgba(0,229,204,0.42) 0%, transparent 68%);
+      top: -180px; left: -200px;
+      filter: blur(100px);
+      animation: drift1 28s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 640px; height: 640px;
+      background: radial-gradient(circle, rgba(124,58,237,0.38) 0%, transparent 68%);
+      top: 80px; right: -180px;
+      filter: blur(110px);
+      animation: drift2 35s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 560px; height: 420px;
+      background: radial-gradient(circle, rgba(16,185,129,0.32) 0%, transparent 68%);
+      bottom: -80px; left: 180px;
+      filter: blur(100px);
+      animation: drift3 32s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(99,102,241,0.30) 0%, transparent 68%);
+      bottom: 220px; right: 80px;
+      filter: blur(90px);
+      animation: drift4 26s ease-in-out infinite alternate;
+    }
+    .orb-5 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(6,182,212,0.24) 0%, transparent 68%);
+      top: 45%; left: 42%;
+      filter: blur(80px);
+      animation: drift5 40s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 { from { transform: translate(0,0) scale(1); }      to { transform: translate(140px,110px) scale(1.14); } }
+    @keyframes drift2 { from { transform: translate(0,0) scale(1); }      to { transform: translate(-110px,160px) scale(1.10); } }
+    @keyframes drift3 { from { transform: translate(0,0) scale(1); }      to { transform: translate(170px,-100px) scale(1.18); } }
+    @keyframes drift4 { from { transform: translate(0,0) scale(1); }      to { transform: translate(-90px,-130px) scale(0.92); } }
+    @keyframes drift5 { from { transform: translate(0,0) scale(1); }      to { transform: translate(-180px,90px) scale(1.28); } }
+
+    /* ── LAYOUT ──────────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px 120px;
+    }
+
+    /* ── GLASS ───────────────────────────────────────── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* ── HEADER ──────────────────────────────────────── */
+    header { margin-bottom: 60px; }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,204,0.08);
+      border: 1px solid rgba(0,229,204,0.22);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #00e5cc;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #00e5cc;
+      box-shadow: 0 0 8px #00e5cc;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+
+    h1 {
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 1.0;
+      color: #fff;
+    }
+
+    .header-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.42);
+      font-weight: 400;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-sep {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .team-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-right: 4px;
+    }
+
+    .avatar-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 100px;
+      padding: 5px 14px 5px 5px;
+    }
+
+    .av-circle {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .av-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .av-role {
+      font-size: 11px;
+      color: rgba(255,255,255,0.36);
+      margin-top: 1px;
+    }
+
+    /* ── SECTION ─────────────────────────────────────── */
+    .section { margin-bottom: 52px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ── GRIDS ───────────────────────────────────────── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+    }
+
+    /* ── BADGES ──────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .b-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+    .badge-progress { background:rgba(0,229,204,0.10); border:1px solid rgba(0,229,204,0.28); color:#00e5cc; }
+    .badge-progress .b-dot { background:#00e5cc; box-shadow:0 0 4px #00e5cc; }
+
+    .badge-blocked { background:rgba(251,146,60,0.10); border:1px solid rgba(251,146,60,0.28); color:#fb923c; }
+    .badge-blocked .b-dot { background:#fb923c; }
+
+    .badge-standby { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.10); color:rgba(255,255,255,0.36); }
+    .badge-standby .b-dot { background:rgba(255,255,255,0.28); }
+
+    .badge-tbd { background:rgba(129,140,248,0.10); border:1px solid rgba(129,140,248,0.24); color:#a5b4fc; }
+    .badge-tbd .b-dot { background:#818cf8; }
+
+    .badge-pending { background:rgba(129,140,248,0.10); border:1px solid rgba(129,140,248,0.24); color:#a5b4fc; }
+    .badge-pending .b-dot { background:#818cf8; }
+
+    .badge-done { background:rgba(16,185,129,0.10); border:1px solid rgba(16,185,129,0.24); color:#34d399; }
+    .badge-done .b-dot { background:#10b981; }
+
+    /* ── PRICING CARD ────────────────────────────────── */
+    .context-card { padding: 32px; }
+
+    .context-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+
+    .context-title { font-size: 20px; font-weight: 700; color:#fff; }
+    .context-sub   { font-size: 13px; color:rgba(255,255,255,0.38); margin-top:4px; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .pricing-tile {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .pricing-tile.highlight {
+      background: rgba(0,229,204,0.04);
+      border-color: rgba(0,229,204,0.14);
+    }
+
+    .p-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      margin-bottom: 10px;
+    }
+
+    .p-label.teal { color: rgba(0,229,204,0.60); }
+
+    .p-value {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .p-unit { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.38); }
+
+    .p-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .p-note.teal { color: rgba(0,229,204,0.55); }
+
+    /* ── ACTION CARDS ────────────────────────────────── */
+    .action-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .card-owner-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .owner-av {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .owner-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.50);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: rgba(255,255,255,0.36);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 3px 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .dep-note {
+      font-size: 11px;
+      color: rgba(251,146,60,0.65);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .unblocks-note {
+      font-size: 11px;
+      color: rgba(0,229,204,0.55);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ── DEPENDENCY CHAIN BAR ────────────────────────── */
+    .dep-chain-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(251,146,60,0.05);
+      border: 1px solid rgba(251,146,60,0.12);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: rgba(251,146,60,0.72);
+    }
+
+    /* ── SOP GRID ────────────────────────────────────── */
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+      gap: 14px;
+    }
+
+    .sop-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sop-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      background: rgba(129,140,248,0.10);
+      border: 1px solid rgba(129,140,248,0.18);
+    }
+
+    .sop-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+
+    .sop-file {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.26);
+      font-style: italic;
+    }
+
+    /* ── ALERT CARD ──────────────────────────────────── */
+    .alert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(0,229,204,0.04);
+      border: 1px solid rgba(0,229,204,0.14);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+
+    .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #00e5cc;
+      margin-bottom: 6px;
+    }
+
+    .alert-body {
+      font-size: 13px;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .page-footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.22);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Northern Lights -->
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <div class="page">
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="brand-pill">
+        <div class="pulse-dot"></div>
+        Team Dashboard
+      </div>
+      <h1>FBA Skool</h1>
+      <p class="header-sub">Strategy, action items &amp; team alignment — single source of truth</p>
+
+      <div class="header-meta">
+        <span class="meta-chip">📅 Meeting: May 18, 2026</span>
+        <span class="meta-sep"></span>
+        <span class="meta-chip">Last updated: May 18, 2026</span>
+        <span class="meta-sep"></span>
+        <span class="meta-chip">3 team members</span>
+      </div>
+
+      <div class="team-row">
+        <span class="team-label">Team</span>
+
+        <div class="avatar-chip">
+          <div class="av-circle" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">E</div>
+          <div>
+            <div class="av-name">Eman</div>
+            <div class="av-role">Owner · Coach</div>
+          </div>
+        </div>
+
+        <div class="avatar-chip">
+          <div class="av-circle" style="background:linear-gradient(135deg,#0891b2,#00e5cc);">K</div>
+          <div>
+            <div class="av-name">Kevin</div>
+            <div class="av-role">Coach</div>
+          </div>
+        </div>
+
+        <div class="avatar-chip">
+          <div class="av-circle" style="background:linear-gradient(135deg,#16a34a,#10b981);">A</div>
+          <div>
+            <div class="av-name">Allan</div>
+            <div class="av-role">Coach</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── PRICING STRATEGY ── -->
+    <section class="section">
+      <div class="section-label">Pricing Strategy</div>
+
+      <div class="glass context-card">
+        <div class="context-header">
+          <div>
+            <div class="context-title">Program Pricing Overview</div>
+            <div class="context-sub">Pending finalization — Eman × Millin meeting</div>
+          </div>
+          <span class="badge badge-pending"><span class="b-dot"></span>Pending</span>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-tile">
+            <div class="p-label">Full Program</div>
+            <div class="p-value">$6K</div>
+            <div class="p-note">6 coached sections with guided hand-holding<br>~1–2 weeks per section</div>
+          </div>
+
+          <div class="pricing-tile">
+            <div class="p-label">Skool Community</div>
+            <div class="p-value">$500<span class="p-unit">/mo</span></div>
+            <div class="p-note">Average churn: 1–3 months</div>
+          </div>
+
+          <div class="pricing-tile">
+            <div class="p-label">1-on-1 Coach Add-on</div>
+            <div class="p-value" style="color:#a5b4fc; font-size:22px;">TBD</div>
+            <div class="p-note">+$100–$200/mo for 24/7 access<br>to referring coach</div>
+          </div>
+
+          <div class="pricing-tile highlight">
+            <div class="p-label teal">Legacy Students</div>
+            <div class="p-value" style="color:#00e5cc; font-size:21px;">Grandfathered</div>
+            <div class="p-note teal">Current price locked unless cancelled — strong retention lever</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACTION ITEMS ── -->
+    <section class="section">
+      <div class="section-label">Action Items</div>
+
+      <div class="dep-chain-bar">
+        <span style="font-size:16px;">⛓</span>
+        <span><strong style="color:rgba(251,146,60,0.95);">Dependency:</strong> Eman finalizes pricing with Millin → unlocks Kevin's SOP work</span>
+      </div>
+
+      <div class="grid-3">
+
+        <!-- EMAN -->
+        <div class="glass action-card">
+          <div class="card-accent" style="background:linear-gradient(90deg,transparent,rgba(168,85,247,0.65),transparent);"></div>
+
+          <div class="card-owner-row">
+            <div class="owner-av" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">E</div>
+            <span class="owner-name">Eman</span>
+          </div>
+
+          <div class="card-title">Meet with Millin</div>
+          <div class="card-desc">
+            Discuss overall funnel strategy and lock in final pricing for FBA Skool. This meeting is the critical blocker for the rest of the team's execution.
+          </div>
+
+          <div class="card-footer">
+            <span class="badge badge-progress"><span class="b-dot"></span>In Progress</span>
+            <span class="unblocks-note">↳ Unblocks Kevin</span>
+          </div>
+        </div>
+
+        <!-- KEVIN -->
+        <div class="glass action-card">
+          <div class="card-accent" style="background:linear-gradient(90deg,transparent,rgba(251,146,60,0.55),transparent);"></div>
+
+          <div class="card-owner-row">
+            <div class="owner-av" style="background:linear-gradient(135deg,#0891b2,#00e5cc);">K</div>
+            <span class="owner-name">Kevin</span>
+          </div>
+
+          <div class="card-title">Create SOP Library</div>
+          <div class="card-desc">
+            Develop 5 beginner SOP documents covering the core program sections. Does not start until Eman confirms final pricing with Millin.
+          </div>
+
+          <div class="card-tags">
+            <span class="tag">Product Selection</span>
+            <span class="tag">Product Validation</span>
+            <span class="tag">Trademark</span>
+            <span class="tag">Brand Registry</span>
+            <span class="tag">Listing Creation</span>
+          </div>
+
+          <div class="card-footer">
+            <span class="badge badge-blocked"><span class="b-dot"></span>Blocked</span>
+            <span class="dep-note">⬆ Waiting on Eman / Millin</span>
+          </div>
+        </div>
+
+        <!-- ALLAN -->
+        <div class="glass action-card" style="opacity:0.55;">
+          <div class="card-accent" style="background:linear-gradient(90deg,transparent,rgba(16,185,129,0.35),transparent);"></div>
+
+          <div class="card-owner-row">
+            <div class="owner-av" style="background:linear-gradient(135deg,#16a34a,#10b981);">A</div>
+            <span class="owner-name">Allan</span>
+          </div>
+
+          <div class="card-title" style="color:rgba(255,255,255,0.45);">No Action Items</div>
+          <div class="card-desc">
+            No tasks assigned from this meeting. Standing by.
+          </div>
+
+          <div class="card-footer">
+            <span class="badge badge-standby"><span class="b-dot"></span>Standby</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SOP LIBRARY ── -->
+    <section class="section">
+      <div class="section-label">SOP Library — Kevin (Blocked)</div>
+
+      <div class="sop-grid">
+
+        <div class="glass sop-card">
+          <div class="sop-icon">🔍</div>
+          <div class="sop-title">Product Selection</div>
+          <div class="sop-file">File: TBD</div>
+          <span class="badge badge-tbd" style="width:fit-content;"><span class="b-dot"></span>TBD</span>
+        </div>
+
+        <div class="glass sop-card">
+          <div class="sop-icon">✅</div>
+          <div class="sop-title">Product Validation</div>
+          <div class="sop-file">File: TBD</div>
+          <span class="badge badge-tbd" style="width:fit-content;"><span class="b-dot"></span>TBD</span>
+        </div>
+
+        <div class="glass sop-card">
+          <div class="sop-icon">™️</div>
+          <div class="sop-title">Trademark Registration</div>
+          <div class="sop-file">File: TBD</div>
+          <span class="badge badge-tbd" style="width:fit-content;"><span class="b-dot"></span>TBD</span>
+        </div>
+
+        <div class="glass sop-card">
+          <div class="sop-icon">🏷️</div>
+          <div class="sop-title">Brand Registry</div>
+          <div class="sop-file">File: TBD</div>
+          <span class="badge badge-tbd" style="width:fit-content;"><span class="b-dot"></span>TBD</span>
+        </div>
+
+        <div class="glass sop-card">
+          <div class="sop-icon">📦</div>
+          <div class="sop-title">Creating a Listing</div>
+          <div class="sop-file">File: TBD</div>
+          <span class="badge badge-tbd" style="width:fit-content;"><span class="b-dot"></span>TBD</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── STRATEGIC NOTES ── -->
+    <section class="section">
+      <div class="section-label">Strategic Notes</div>
+
+      <div class="alert-card">
+        <div class="alert-icon">💡</div>
+        <div>
+          <div class="alert-title">Legacy Student Retention Opportunity</div>
+          <div class="alert-body">
+            Current (legacy) students are grandfathered into their existing pricing. Send a targeted message notifying them that their price is permanently locked — but only as long as they stay subscribed. If they cancel and re-join, they pay the new rate. This creates a strong passive retention incentive and should go out before or alongside any public pricing announcement.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="page-footer">
+      <span>FBA Skool · Team Dashboard · Internal Use Only</span>
+      <span>Last updated: May 18, 2026</span>
+    </footer>
+
+  </div>
+</body>
+</html>
